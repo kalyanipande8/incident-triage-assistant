@@ -1,0 +1,56 @@
+incident_id,timestamp,log_message,true_failure_mode
+INC-0001,2026-08-01 09:54:00,"WARN  [cache-02] disk usage at 80% on /var/log, approaching limit",disk_full
+INC-0002,2026-08-01 11:02:00,"WARN  [search-api] intermittent errors talking to inventory-service, could be timeout or inventory-service outage",network_timeout
+INC-0003,2026-08-01 11:58:00,ERROR [billing-worker] config parse error while loading auth token for svc-account-billing from /data/db/main.db,auth_failure
+INC-0004,2026-08-01 12:34:00,"ERROR [db-01] reports-svc unreachable after crash, connection refused on port 443",service_crash
+INC-0005,2026-08-01 12:57:00,ERROR [reports-svc] message-queue connection refused after timeout waiting 7949ms,dependency_unavailable
+INC-0006,2026-08-01 14:25:00,"CRIT  [order-api] process killed, exit code 2, memory usage was climbing beforehand",memory_leak
+INC-0007,2026-08-01 14:30:00,"CRIT  [ingest-worker] user-directory health check failing, marking dependency down",dependency_unavailable
+INC-0008,2026-08-01 14:48:00,ERROR [notify-svc] cache-cluster connection refused after timeout waiting 4250ms,dependency_unavailable
+INC-0009,2026-08-01 15:47:00,"ERROR [db-01] notify-svc unreachable after crash, connection refused on port 443",service_crash
+INC-0010,2026-08-01 16:20:00,ERROR [worker-05] auth-svc crashed on startup: config parse error in /srv/app/queue.dat,config_error
+INC-0011,2026-08-01 16:47:00,"ERROR [notify-svc] request to web-02 slow, memory usage also creeping up, unclear root cause",memory_leak
+INC-0012,2026-08-01 17:58:00,"ERROR [auth-svc] downstream inventory-service is down, requests queuing up",dependency_unavailable
+INC-0013,2026-08-01 19:02:00,ERROR [api-03] TCP handshake timeout connecting to auth-svc on port 443,network_timeout
+INC-0014,2026-08-01 19:13:00,ERROR [web-01] auth-svc crashed on startup: config parse error in /etc/app/config.yml,config_error
+INC-0015,2026-08-01 20:29:00,ERROR [search-api] SSO handshake failed for svc-account-report: certificate mismatch,auth_failure
+INC-0016,2026-08-01 21:05:00,"WARN  [auth-svc] intermittent errors talking to payments-gateway, could be timeout or payments-gateway outage",network_timeout
+INC-0017,2026-08-01 21:25:00,ERROR [search-api] startup aborted: malformed YAML in /data/db/main.db,config_error
+INC-0018,2026-08-01 22:28:00,"WARN  [auth-svc] memory usage climbing steadily, now at 94% of heap",memory_leak
+INC-0019,2026-08-01 22:50:00,ERROR [reports-svc] gateway timeout (504) after 3066ms waiting on app-07,network_timeout
+INC-0020,2026-08-01 23:54:00,"CRIT  [ingest-worker] process restarted itself after config reload, exit code 2",service_crash
+INC-0021,2026-08-02 01:24:00,"CRIT  [search-api] RSS grew from baseline to 95% over last 6h, no GC recovery",memory_leak
+INC-0022,2026-08-02 02:36:00,ERROR [gateway] token validation failed: expired JWT for jsmith,auth_failure
+INC-0023,2026-08-02 03:52:00,"WARN  [search-api] payments-gateway unreachable, falling back to cached data",dependency_unavailable
+INC-0024,2026-08-02 05:13:00,ERROR [db-01] notify-svc degraded: cdn-edge returned 503 Service Unavailable,dependency_unavailable
+INC-0025,2026-08-02 05:58:00,"CRIT  [gateway] worker crashed mid-request, stack trace logged locally",service_crash
+INC-0026,2026-08-02 06:59:00,"ERROR [reports-svc] user-directory rejected request, possibly due to bad config in /srv/app/queue.dat",config_error
+INC-0027,2026-08-02 08:22:00,"ERROR [ingest-worker] request to gw-01 slow, memory usage also creeping up, unclear root cause",memory_leak
+INC-0028,2026-08-02 09:31:00,"WARN  [cache-02] disk usage at 95% on /var/log, approaching limit",disk_full
+INC-0029,2026-08-02 10:30:00,"ERROR [web-01] process auth-svc killed by OOM killer, memory leak suspected",memory_leak
+INC-0030,2026-08-02 11:45:00,CRIT  [api-03] gateway config parse error in /srv/app/queue.dat: missing required field,config_error
+INC-0031,2026-08-02 12:47:00,"ALERT [db-01] disk space critically low (80% used), writes failing",disk_full
+INC-0032,2026-08-02 13:12:00,ERROR [ingest-worker] config parse error while loading auth token for kpatel from /data/db/main.db,auth_failure
+INC-0033,2026-08-02 14:17:00,ERROR [gateway] failed to write checkpoint: ENOSPC on /var/log/app/current.log,disk_full
+INC-0034,2026-08-02 15:19:00,ERROR [notify-svc] authentication failed for user svc-account-billing: invalid credentials,auth_failure
+INC-0035,2026-08-02 15:57:00,ERROR [search-api] authentication failed for user kpatel: invalid credentials,auth_failure
+INC-0036,2026-08-02 16:33:00,"CRIT  [order-api] repeated timeouts (1) contacting web-02, latency spike",network_timeout
+INC-0037,2026-08-02 17:59:00,"WARN  [reports-svc] steady memory growth detected, restart recommended soon",memory_leak
+INC-0038,2026-08-02 18:39:00,"CRIT  [reports-svc] process killed, exit code 255, memory usage was climbing beforehand",memory_leak
+INC-0039,2026-08-02 19:50:00,"WARN  [db-01] order-api write latency high, disk at 99% -- may just be slow, not full yet",disk_full
+INC-0040,2026-08-02 20:57:00,ERROR [worker-05] order-api failed validation: conflicting settings in /data/db/main.db,config_error
+INC-0041,2026-08-02 22:22:00,"ERROR [notify-svc] timed out waiting on cdn-edge after 12412ms, connection refused on retry",dependency_unavailable
+INC-0042,2026-08-02 22:57:00,ERROR [web-01] write failed: No space left on device (//var/log/app/current.log),disk_full
+INC-0043,2026-08-02 23:37:00,"WARN  [ingest-worker] connection to upstream worker-05 timed out, retrying",network_timeout
+INC-0044,2026-08-03 00:38:00,"ERROR [gateway] payments-gateway rejected request, possibly due to bad config in /srv/app/queue.dat",config_error
+INC-0045,2026-08-03 00:52:00,"ERROR [gateway] timed out waiting on user-directory after 14662ms, connection refused on retry",dependency_unavailable
+INC-0046,2026-08-03 01:33:00,ERROR [billing-worker] failed to start: invalid value for setting 'timeout_ms' in /opt/app/settings.json,config_error
+INC-0047,2026-08-03 02:08:00,"ERROR [reports-svc] cache-cluster health check failing intermittently, mostly timeouts",network_timeout
+INC-0048,2026-08-03 02:47:00,CRIT  [reports-svc] process exited unexpectedly with code 134,service_crash
+INC-0049,2026-08-03 03:34:00,"ERROR [reports-svc] 401 from payments-gateway, token may be misconfigured in /var/log/app/current.log",auth_failure
+INC-0050,2026-08-03 04:19:00,"WARN  [billing-worker] steady memory growth detected, restart recommended soon",memory_leak
+INC-0051,2026-08-03 05:33:00,ERROR [notify-svc] gateway timeout (504) after 14903ms waiting on gw-01,network_timeout
+INC-0052,2026-08-03 05:48:00,"ERROR [cache-02] search-api crashed: segmentation fault, core dumped",service_crash
+INC-0053,2026-08-03 06:10:00,"WARN  [db-01] notify-svc write latency high, disk at 82% -- may just be slow, not full yet",disk_full
+INC-0054,2026-08-03 06:34:00,"ERROR [api-03] notify-svc unhandled exception, process died, exit code 134",service_crash
+INC-0055,2026-08-03 07:08:00,"CRIT  [reports-svc] process restarted itself after config reload, exit code 139",service_crash
